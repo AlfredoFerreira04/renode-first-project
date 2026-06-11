@@ -1,0 +1,12 @@
+# 1. Create the environment
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32f4.repl
+
+# 2. Load the binary (this automatically handles the PC vector setup)
+sysbus LoadELF @build/firmware.elf
+
+# 3. Bind the PC vector helper manually (Forces Renode to track your entry point)
+cpu PC `sysbus GetSymbolAddress "reset_handler"`
+
+# 4. Start the engine cleanly
+start
